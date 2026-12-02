@@ -1,0 +1,28 @@
+{
+  "research_question": "参考样本数量有限时，如何选择样本以改善表格基础模型对少数类的识别？",
+  "initial_paper_ids": [
+    "tabpfn_2_5",
+    "localpfn",
+    "tabpfgen"
+  ],
+  "updates": [
+    {
+      "stage": "T1",
+      "paper_ids": [
+        "class_imbalance_2026"
+      ]
+    },
+    {
+      "stage": "T2",
+      "paper_ids": [
+        "arash_2026"
+      ]
+    },
+    {
+      "stage": "T3",
+      "paper_ids": [
+        "scaling_context_down_2026"
+      ]
+    }
+  ]
+}

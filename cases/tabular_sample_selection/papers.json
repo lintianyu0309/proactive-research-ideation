@@ -1,0 +1,98 @@
+[
+  {
+    "id": "tabpfn_2_5",
+    "title": "TabPFN-2.5: Advancing the State of the Art in Tabular Foundation Models",
+    "published_at": "2025-11-11",
+    "url": "https://arxiv.org/abs/2511.08667v1",
+    "evidence": [
+      {
+        "source": "Section 3, Model Overview",
+        "summary": "TabPFN-2.5 延续了 TabPFNv2 在数据行和特征之间交替注意的设计。基础版本用合成数据预训练，报告另外发布了在真实数据上微调的 Real-TabPFN-2.5。"
+      },
+      {
+        "source": "Section 4.1, Figure 1",
+        "summary": "报告在 TabArena-lite 的分类任务子集上比较 TabPFN-2.5 与 TabPFNv2 等方法，以分类基准的汇总结果展示模型性能。"
+      }
+    ]
+  },
+  {
+    "id": "localpfn",
+    "title": "Retrieval & Fine-Tuning for In-Context Tabular Models",
+    "published_at": "2024-06-07",
+    "url": "https://arxiv.org/abs/2406.05207v1",
+    "evidence": [
+      {
+        "source": "Section 2.3, Figures 1–2",
+        "summary": "TabPFN-kNN 从训练集为每条待预测样本检索最近邻作为上下文。作者在合成数据和三个真实数据集上考察了近邻数量、训练数据规模与预测性能的关系。"
+      },
+      {
+        "source": "Section 2.4, Figure 3",
+        "summary": "LoCalPFN 将近邻检索与针对任务的微调结合。预测时按查询选近邻，微调时构造可共享局部上下文的样本组。"
+      }
+    ]
+  },
+  {
+    "id": "tabpfgen",
+    "title": "TabPFGen – Tabular Data Generation with TabPFN",
+    "published_at": "2024-06-07",
+    "url": "https://arxiv.org/abs/2406.05216v1",
+    "evidence": [
+      {
+        "source": "Section 3, Method",
+        "summary": "TabPFGen 以预训练 TabPFN 构造能量函数，用于生成表格样本。"
+      },
+      {
+        "source": "Section 4.1, Class Balancing, Table 2",
+        "summary": "作者为少数类生成合成样本直到各类别样本数相等，再用这些数据训练 XGBoost。在所列的五个不平衡数据集上，该方法的测试 AUC 均高于原始数据对照。"
+      }
+    ]
+  },
+  {
+    "id": "class_imbalance_2026",
+    "title": "Correcting Class Imbalance in Prior-Data Fitted Networks for Tabular Classification",
+    "published_at": "2026-05-20",
+    "url": "https://arxiv.org/abs/2605.21742v1",
+    "evidence": [
+      {
+        "source": "Section III, Experimental Results & Analysis, Table I",
+        "summary": "作者用 TabPFN-2.5 在 11 个公开表格数据集上做二分类实验，改变用于预测的参考样本数量和少数类占比，测试集保持类别均衡。"
+      },
+      {
+        "source": "Section III-E, Table II",
+        "summary": "在所测配置的汇总结果中，使用 TabPFGen 补样的平均平衡准确率为 0.691，未纠正基线为 0.710。调整判定阈值和多数类下采样分别达到 0.793 和 0.779。"
+      }
+    ]
+  },
+  {
+    "id": "arash_2026",
+    "title": "ARASH: Adaptive Retrieval And Shot Selection for Tabular Prediction",
+    "published_at": "2026-08-18",
+    "url": "https://arxiv.org/abs/2608.17856v1",
+    "evidence": [
+      {
+        "source": "Sections III-B to III-D",
+        "summary": "ARASH 通过局部聚类划分样本区域，根据区域内的标签熵和标签不纯度分配参考样本数量，再将查询路由至相关区域并选取样本。"
+      },
+      {
+        "source": "Section V-C 1, Figure 4",
+        "summary": "在作者的 TabPFN 和 TabDPT 实验中，ARASH 按查询调整样本数量。其汇总准确率高于作者比较的固定少量样本近邻检索、随机选择等方法，并接近全量上下文。"
+      }
+    ]
+  },
+  {
+    "id": "scaling_context_down_2026",
+    "title": "Scaling Context Down for On-Device Tabular Foundation Models",
+    "published_at": "2026-11-27",
+    "url": "https://arxiv.org/abs/2611.36830v1",
+    "evidence": [
+      {
+        "source": "Section 3, Performance at C128, Figure 1",
+        "summary": "在 32 个 TabArena 分类任务和三个预训练模型中，将参考样本缩减到 128 条后，96 个任务与模型组合中有 58 个的 AUC 与全量上下文相差不超过 5 个百分点。不同任务对缩减样本的敏感程度有明显差异。"
+      },
+      {
+        "source": "Section 3, Effect of context-selection policy, and Appendix D",
+        "summary": "在作者针对 TabPFN v2.6 的选样对照中，128 条参考样本按类别均衡分配名额的平均 AUC 损失小于按原类别比例分配。类内随机抽样和按能量距离选样都观察到这项差异。"
+      }
+    ]
+  }
+]
